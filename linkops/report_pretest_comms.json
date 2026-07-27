@@ -1,0 +1,19 @@
+{
+  "events": [
+    {
+      "event_type": "pretest",
+      "module": 1,
+      "step": "pretest",
+      "data": {
+        "self_rating": "strong",
+        "answers": {
+          "q1_code_review": "Great job on implementing the business logic correctly! Consider refactoring these nested conditionals into early return guard clauses (e.g., handling invalid states early and returning). This flattens the execution flow and improves readability for future maintainers.",
+          "q2_explaining_decision": "Direct API calls are like calling a colleague on the phone—if they don't answer immediately, your work stops. Using a message queue is like leaving them an organized inbox note: Service A deposits the request and immediately moves on, while Service B processes tasks as capacity permits without risking dropped requests during traffic spikes.",
+          "q3_structuring_information": "Search latency improved by 92% (from 2.3s down to 180ms) following the addition of a database index to eliminate full table scans. Root-cause resolution was deployed Wednesday, and automated latency monitoring is currently being implemented to proactively detect query degradation.",
+          "q4_incident_description": "On Thursday from 2:15 PM to 3:00 PM, a login endpoint URL mismatch following a 2:00 PM deployment prevented user authentication. The mismatch was identified at 2:30 PM, a patch was deployed at 2:45 PM, and full service functionality was restored by 3:00 PM. System deployment validation has been updated to verify endpoint configuration consistency.",
+          "q5_documentation_instinct": "I would write a Quickstart Integration Guide covering authenticating API calls, sample request/response JSON payloads for the primary endpoints, and common HTTP error codes with resolution steps. Consumers need concrete code snippets and predictable error contracts to integrate rapidly without requiring 1-on-1 support."
+        }
+      }
+    }
+  ]
+}

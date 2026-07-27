@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Link {
+  id         String       @id @default(uuid())
+  code       String       @unique
+  longUrl    String
+  createdAt  DateTime     @default(now())
+  createdBy  String
+  expiresAt  DateTime?
+  tags       String[]
+
+  clicks     ClickEvent[]
+
+  @@index([createdBy])
+}
+
+model ClickEvent {
+  id        String   @id @default(uuid())
+  linkId    String
+  clickedAt DateTime @default(now())
+  userAgent String
+  referrer  String
+  ipHash    String
+
+  link      Link     @relation(fields: [linkId], references: [id])
+
+  @@index([linkId, clickedAt])
+}
